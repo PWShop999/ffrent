@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>เช่าไอดี Free Fire</title>
+
+<style>
+body{background:#111;color:white;font-family:sans-serif;text-align:center}
+.card{background:#222;margin:15px;padding:15px;border-radius:10px}
+</style>
+
+</head>
+
+<body>
+
+<h2>ไอดีให้เช่า</h2>
+
+<div id="list"></div>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+apiKey:"ใส่ของคุณ",
+authDomain:"ใส่ของคุณ",
+databaseURL:"ใส่ของคุณ",
+projectId:"ใส่ของคุณ"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const accounts=[
+{id:"FF-001",level:75,price:40,img:"img/ff001.jpg"},
+{id:"FF-002",level:64,price:30,img:"img/ff002.jpg"},
+{id:"FF-003",level:31,price:25,img:"img/ff003.jpg"},
+{id:"FF-004",level:47,price:15,img:"img/ff004.jpg"},
+{id:"FF-005",level:22,price:10,img:"img/ff005.jpg"}
+];
+
+const statusRef = ref(db,"status");
+
+onValue(statusRef,(snap)=>{
+
+const data=snap.val()||{};
+let html="";
+
+accounts.forEach(a=>{
+
+let s=data[a.id]||"ว่าง";
+
+html+=`
+<div class="card">
+
+<img src="${a.img}" width="200"><br>
+
+<h3>${a.id}</h3>
+
+เลเวล ${a.level}<br>
+
+ราคา ${a.price} บาท/ชม.<br>
+
+สถานะ : <b>${s}</b><br><br>
+
+<a href="https://line.me/ti/p/@795qgdef">
+ติดต่อเช่า
+</a>
+
+</div>
+`;
+
+});
+
+document.getElementById("list").innerHTML=html;
+
+});
+
+</script>
+
+</body>
+</html>
